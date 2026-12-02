@@ -1,8 +1,8 @@
 // All business content, copied from the original components. Source of truth for every section.
-import elimg from '../assets/images/electrical.webp';
-import mechimg from '../assets/images/mechanical.webp';
-import liftimg from '../assets/images/lifting.webp';
-import toolimg from '../assets/images/measuring.webp';
+import elimg from '../assets/images/electrical.jpeg';
+import mechimg from '../assets/images/mechanical.jpeg';
+import liftimg from '../assets/images/lifting.jpeg';
+import toolimg from '../assets/images/measuring.jpeg';
 import safetyimg from '../assets/images/safety.webp';
 import industialimg from '../assets/images/industrial.webp';
 import lubricantsimg from '../assets/images/lubricants.webp';
@@ -14,7 +14,7 @@ import paecimg from '../assets/images/paec.webp';
 import faujicementimg from '../assets/images/fauji.webp';
 import govtimg from '../assets/images/govt.webp';
 import indimg from '../assets/images/industrial-chain.webp';
-import aboutimg from '../assets/images/about-image.webp';
+import aboutimg from '../assets/images/about-image.png';
 import abb from '../assets/logos/abb.png';
 import honeywell from '../assets/logos/honeywell.png';
 import schneider from '../assets/logos/schneider.png';
@@ -52,7 +52,7 @@ export const ABOUT = {
     { year: '2015', text: 'Founded by Mr. Abdul Raheem' },
     { year: '2018', text: 'Certified Government Contractor' },
     { year: '2020', text: '50+ Active Clients Nationwide' },
-    { year: '2024', text: '100+ Trusted Industrial Partners' },
+    { year: '2024', text: '14+ Trusted Industrial Partners' },
   ],
   missionTitle: 'Our Mission',
   mission: "To serve as Pakistan's most reliable industrial solutions provider by delivering premium imported components, ensuring on-time delivery, maintaining strict quality standards, and building long-term partnerships.",
@@ -65,9 +65,9 @@ export const ABOUT = {
   ],
   stats: [
     { label: 'Years Experience', value: 9, suffix: '+' },
-    { label: 'Trusted Partners', value: 100, suffix: '+' },
-    { label: 'Product Categories', value: 12, suffix: '+' },
-    { label: 'Global Suppliers', value: 6, suffix: '+' },
+    { label: 'Trusted Partners', value: 14, suffix: '+' },
+    { label: 'Product Categories', value: 60, suffix: '+' },
+    { label: 'Global Suppliers', value: 40, suffix: '+' },
   ],
 };
 

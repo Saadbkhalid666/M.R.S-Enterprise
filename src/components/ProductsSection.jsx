@@ -1,155 +1,126 @@
-import React from 'react';
-import { Zap, Cog, Ruler, Shield, Box, Droplet, Hammer, Activity, Cpu, Lightbulb, ArrowRight } from 'lucide-react';
-import Container from './common/Container';
-import Section from './common/Section';
-import Card from './common/Card';
-import AnimatedHeading from './common/AnimatedHeading';
-import elimg from "../assets/images/electrical.jpeg"
- import mechimg from "../assets/images/mechanical.jpeg"
- import liftimg from "../assets/images/lifting.jpeg"
- import safetyimg from "../assets/images/safety.jpg"
- import toolimg from "../assets/images/measuring.jpeg"
- import lubricantsimg from "../assets/images/lubricants.jpg"
- import wallimg from "../assets/images/wall-fitting.jpg"
- import rotameterimg from "../assets/images/sensors.jpg"
- import industialimg from "../assets/images/industrial.jpg"
-// eslint-disable-next-line no-unused-vars
-import {motion} from "framer-motion";
-const PRODUCTS = [  
-  {
-    icon: Zap, color: 'text-blue-500',
-    title: 'Electrical Components',
-    desc: 'High-quality electrical components including breakers, switches, contactors, relays, and distribution equipment from ABB, Schneider Electric, and Honeywell.',
-    image: elimg
-  },
-  {
-    icon: Cog, color: 'text-purple-500',
-    title: 'Mechanical Parts',
-    desc: 'Precision mechanical components including bearings, gears, shafts, couplings, seals, and fasteners for demanding industrial applications.',
-    image: mechimg
-  },
-  {
-    icon: Zap, color: 'text-green-500', rotate: true,
-    title: 'Lifting Equipment',
-    desc: 'Professional-grade lifting solutions including hoists, chain blocks, wire ropes, slings, and rigging equipment with safety certifications.',
-    image: liftimg
-  },
-  {
-    icon: Ruler, color: 'text-orange-500',
-    title: 'Measuring Tools & Instruments',
-    desc: 'Precision measuring instruments from Mitutoyo including digital calipers, micrometers, depth gauges, and measuring scales.',
-    image: toolimg
-  },
-  {
-    icon: Shield, color: 'text-red-500',
-    title: 'Safety Gears & PPE',
-    desc: 'Complete range of safety equipment including safety helmets, gloves, harnesses, eye protection, respirators, and industrial clothing.',
-    image: safetyimg
-  },
-  {
-    icon: Box, color: 'text-yellow-500',
-    title: 'Industrial Consumables',
-    desc: 'Regular-use industrial supplies including cleaning agents, maintenance products, spare parts, and operational consumables.',
-    image: industialimg
-  },
-  {
-    icon: Droplet, color: 'text-indigo-500',
-    title: 'Lubricants & Industrial Oils',
-    desc: 'Premium lubricants and industrial oils for machinery maintenance and protection, ensuring proper viscosity grades.',
-    image: lubricantsimg
-  },
-  {
-    icon: Hammer, color: 'text-amber-700',
-    title: 'Wall Fittings & Hardware',
-    desc: 'Durable wall-mounted fittings, brackets, anchors, and hardware solutions for heavy-duty industrial installations.',
-    image: wallimg
-  },
-  {
-    icon: Activity, color: 'text-cyan-500',
-    title: 'Rotameters & Flow Sensors',
-    desc: 'Precision flow measurement instruments including rotameters and electronic sensors for industrial processes.',
-    image: rotameterimg
-  }
-];
+import React, { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ArrowRight } from 'lucide-react';
+import Split from './common/Split';
+import { PRODUCTS, PRODUCTS_INTRO, PRODUCT_CTA } from '../data/content';
+import { hasWebGL, useDesktop, useReducedMotion } from '../hooks/useEnv';
+import { plateau } from '../three/scroll';
 
-const ProductsSection = () => {
+gsap.registerPlugin(ScrollTrigger);
+const ServicesStage = lazy(() => import('../three/ServicesStage'));
+const N = PRODUCTS.length;
+const pad = (n) => String(n).padStart(2, '0');
+
+export default function ProductsSection() {
+  const desktop = useDesktop();
+  const reduced = useReducedMotion();
+  const theatre = desktop && !reduced && hasWebGL();
+
+  const wrap = useRef();
+  const progress = useRef(0);
+  const texts = useRef([]);
+  const prev = useRef(0);
+  const [idx, setIdx] = useState(0);
+  const [live, setLive] = useState(false);
+
+  const goto = useCallback((i) => {
+    if (theatre && wrap.current) {
+      const top = wrap.current.getBoundingClientRect().top + window.scrollY + (i / (N - 1)) * (wrap.current.offsetHeight - window.innerHeight);
+      window.scrollTo({ top, behavior: 'smooth' });
+    } else {
+      document.getElementById(`svc-${i}`)?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+    }
+  }, [theatre, reduced]);
+
+  useEffect(() => {
+    const on = (e) => goto(e.detail);
+    window.addEventListener('mrs:goto', on);
+    return () => window.removeEventListener('mrs:goto', on);
+  }, [goto]);
+
+  useEffect(() => {
+    if (!theatre) return;
+    const main = ScrollTrigger.create({
+      trigger: wrap.current, start: 'top top', end: 'bottom bottom',
+      onUpdate: (self) => {
+        progress.current = self.progress;
+        const i = Math.round(plateau(self.progress * (N - 1), N));
+        setIdx((p) => (p === i ? p : i));
+      },
+    });
+    const vis = ScrollTrigger.create({ trigger: wrap.current, start: 'top bottom', end: 'bottom top', onToggle: (s) => setLive(s.isActive) });
+    return () => { main.kill(); vis.kill(); };
+  }, [theatre]);
+
+  useEffect(() => {
+    if (!theatre) return;
+    const dir = Math.sign(idx - prev.current) || 1;
+    prev.current = idx;
+    texts.current.forEach((el, i) => {
+      if (!el) return;
+      if (i === idx) {
+        el.classList.add('on');
+        gsap.killTweensOf([el, ...el.children]);
+        gsap.set(el, { opacity: 1 });
+        gsap.fromTo(el.children, { y: dir * 46, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out', stagger: 0.08, delay: 0.1 });
+      } else if (el.classList.contains('on')) {
+        el.classList.remove('on');
+        gsap.killTweensOf(el);
+        gsap.to(el, { opacity: 0, duration: 0.25 });
+      }
+    });
+  }, [idx, theatre]);
+
   return (
-    <Section id="products" bg="muted">
-      <Container>
-        
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <AnimatedHeading 
-            text="Our Industrial Product Categories" 
-            className="text-3xl md:text-4xl font-serif font-bold text-slate-900 dark:text-white mb-4 justify-center"
-          />
-          <motion.p 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-slate-600 dark:text-slate-400"
-          >
-            M.R.S Enterprises specializes in importing and supplying a comprehensive range of 
-            industrial components and equipment. Whether you need electrical components for power 
-            systems, precision mechanical parts, or safety equipment, we have you covered. Browse 
-            our 12+ categories sourced from premium global manufacturers.
-          </motion.p>
+    <section id="products" className="dark">
+      <div className="wrap p-intro" style={{ paddingTop: 'clamp(80px, 11vw, 150px)' }}>
+        <div>
+          <Split text={PRODUCTS_INTRO.title} className="display h2" />
+          {theatre && <div className="hint"><i />Scroll to browse the categories</div>}
         </div>
+        <p className="lede">{PRODUCTS_INTRO.text}</p>
+      </div>
 
-        {/* Products Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
-          {PRODUCTS.map((product, idx) => {
-            const Icon = product.icon;
-            return (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.5, delay: idx * 0.05 }}
-              >
-                <Card className="h-full flex flex-col group overflow-hidden p-0">
-                  {/* Product Image */}
-                  <div className="relative h-48 overflow-hidden">
-                    <div className="absolute inset-0 bg-slate-900/10 group-hover:bg-transparent transition-colors z-10" />
-                    <img 
-                      src={product.image} 
-                      alt={`${product.title} from M.R.S Enterprises`}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      loading="lazy"
-                    />
-                    <div className="absolute top-4 right-4 z-20 bg-white dark:bg-slate-800 p-2 rounded-lg shadow-lg">
-                      <Icon className={`${product.color} ${product.rotate ? 'rotate-45' : ''} transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12`} size={24} />
-                    </div>
-                  </div>
-                  
-                  {/* Product Details */}
-                  <div className="p-6 flex flex-col flex-grow">
-                    <h3 className="font-bold text-xl text-slate-900 dark:text-white mb-3 group-hover:text-primary transition-colors">
-                      {product.title}
-                    </h3>
-                    <p className="text-slate-600 dark:text-slate-400 text-sm mb-6 flex-grow">
-                      {product.desc}
-                    </p>
-                    
-                    {/* CTA Link */}
-                    <div className="mt-auto pt-4 border-t border-gray-100 dark:border-slate-800">
-                      <a href="#contact" className="inline-flex items-center text-primary font-medium hover:text-secondary transition-colors group/link">
-                        Learn More 
-                        <ArrowRight size={16} className="ml-2 transform group-hover/link:translate-x-1 transition-transform" />
-                      </a>
-                    </div>
-                  </div>
-                </Card>
-              </motion.div>
-            );
-          })}
+      {theatre ? (
+        <div ref={wrap} className="theatre" style={{ height: `${N * 100}vh` }}>
+          <div className="t-sticky">
+            <div className="t-left">
+              {PRODUCTS.map((p, i) => (
+                <article key={p.title} className="svc" ref={(el) => (texts.current[i] = el)} aria-hidden={i !== idx}>
+                  <div className="svc-id"><b>{pad(i + 1)}</b><i /><span>of {pad(N)}</span></div>
+                  <h3 className="display">{p.title}</h3>
+                  <p>{p.desc}</p>
+                  <div><a href="#contact" className="btn btn-line" tabIndex={i === idx ? 0 : -1}>{PRODUCT_CTA}<ArrowRight size={18} /></a></div>
+                </article>
+              ))}
+            </div>
+            <div className="t-right">
+              <Suspense fallback={null}><ServicesStage target={progress} active={live} /></Suspense>
+              <div className="rail" role="tablist" aria-label="Product categories">
+                {PRODUCTS.map((p, i) => (
+                  <button key={p.title} role="tab" aria-selected={i === idx} aria-label={p.title} className={i === idx ? 'on' : ''} onClick={() => goto(i)}><i /></button>
+                ))}
+              </div>
+              <div className="t-count"><b>{pad(idx + 1)}</b> / {pad(N)}</div>
+            </div>
+          </div>
         </div>
-
-      </Container>
-    </Section>
+      ) : (
+        <div className="wrap svc-list" style={{ paddingBottom: 'clamp(60px, 9vw, 120px)' }}>
+          {PRODUCTS.map((p, i) => (
+            <article className="svc-row" id={`svc-${i}`} key={p.title}>
+              <div className="svc-img"><img src={p.image} alt={`${p.title} from M.R.S Enterprises`} loading="lazy" /></div>
+              <div>
+                <div className="svc-id"><b>{pad(i + 1)}</b><i /><span>of {pad(N)}</span></div>
+                <h3 className="display">{p.title}</h3>
+                <p>{p.desc}</p>
+                <a href="#contact" className="btn btn-line">{PRODUCT_CTA}<ArrowRight size={18} /></a>
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
+    </section>
   );
-};
-
-export default ProductsSection;
+}

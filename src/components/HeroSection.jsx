@@ -1,150 +1,53 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
 import { ArrowDown, CheckCircle, ShieldCheck, Building, Award } from 'lucide-react';
-import Button from './common/Button';
-import Container from './common/Container';
+import { HERO } from '../data/content';
+import { hasWebGL, useInViewFlag, useReducedMotion } from '../hooks/useEnv';
+import poster from '../assets/images/hero-bg.webp';
 
-const HeroSection = () => {
-  const BADGES = [
-    { icon: CheckCircle, text: 'NTN Registered' },
-    { icon: ShieldCheck, text: 'STN Certified' },
-    { icon: Building, text: 'Chamber Member' },
-    { icon: Award, text: "Gov't Contractor" },
-  ];
+const HeroScene = lazy(() => import('../three/HeroScene'));
+const ICONS = [CheckCircle, ShieldCheck, Building, Award];
 
-  const headline = "Premium Industrial Solutions from Global Leaders";
-  const words = headline.split(' ');
-  const handleExploreProducts = () => {
-    document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
-  };
-  const handleRequestQuotation = () => {
-    document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
-  };
+export default function HeroSection() {
+  const root = useRef(), box = useRef();
+  const reduced = useReducedMotion();
+  const live = useInViewFlag(box);
+  const [gl, setGl] = useState(false);
+
+  useEffect(() => {
+    setGl(hasWebGL());
+    if (reduced) return;
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({ delay: 0.15, defaults: { ease: 'power3.out' } });
+      tl.from('.hero h1 .wi', { yPercent: 115, duration: 1, stagger: 0.08 })
+        .from('.hero .lede, .hero-cta, .badges', { opacity: 0, y: 24, duration: 0.8, stagger: 0.12 }, '-=0.5')
+        .from('.hero-canvas-box', { opacity: 0, scale: 0.94, duration: 1.4 }, 0.1);
+    }, root);
+    return () => ctx.revert();
+  }, [reduced]);
+
+  const go = (id) => document.getElementById(id)?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
 
   return (
-    <section id="home" className="relative w-full h-[90vh] md:h-screen flex items-center justify-center overflow-hidden bg-slate-900">
-      {/* Background Image with Parallax & Overlay */}
-      <div 
-        className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat opacity-40 mix-blend-overlay"
-        style={{ 
-          backgroundImage: 'url("../assets/images/hero-bg.png")',
-          backgroundAttachment: 'fixed'
-        }}
-      />
-      
-      {/* Gradient Overlay */}
-      <div className="absolute inset-0 z-0 bg-gradient-to-b from-slate-900/60 to-slate-900/30" />
-
-      {/* Floating Particles (Simplified CSS approach) */}
-      <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-        {[...Array(10)].map((_, i) => (
-          <motion.div
-            key={i}
-            className="absolute bg-white/10 rounded-full"
-            style={{
-              width: Math.random() * 6 + 2 + 'px',
-              height: Math.random() * 6 + 2 + 'px',
-              top: Math.random() * 100 + '%',
-              left: Math.random() * 100 + '%',
-            }}
-            animate={{
-              y: [0, -100],
-              opacity: [0, 1, 0],
-            }}
-            transition={{
-              duration: Math.random() * 10 + 10,
-              repeat: Infinity,
-              ease: "linear",
-            }}
-          />
-        ))}
+    <section id="home" className="hero" ref={root}>
+      <div className="hero-poster" style={{ backgroundImage: `url(${poster})` }} aria-hidden="true" />
+      <div className="hero-canvas-box" ref={box} aria-hidden="true">
+        {gl && <Suspense fallback={null}><HeroScene active={live} reduced={reduced} /></Suspense>}
       </div>
-
-      <Container className="relative z-10 text-center md:text-left flex flex-col items-center md:items-start pt-20 md:pt-0">
-        
-        {/* Animated Headline */}
-        <h1 className="font-serif font-bold text-4xl md:text-6xl lg:text-7xl text-white mb-6 leading-tight flex flex-wrap justify-center md:justify-start max-w-4xl">
-          {words.map((word, index) => (
-            <motion.span
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.8,
-                delay: index * 0.1,
-                ease: [0.34, 1.56, 0.64, 1]
-              }}
-              className="mr-3 mb-2"
-            >
-              {word}
-            </motion.span>
-          ))}
+      <div className="wrap hero-body">
+        <h1 className="display" aria-label={HERO.headline}>
+          {HERO.headline.split(' ').map((w, i) => <span className="w" key={i} aria-hidden="true"><span className="wi">{w}</span>{' '}</span>)}
         </h1>
-
-        {/* Animated Subheadline */}
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 1.2 }}
-          className="font-sans text-white/90 text-sm md:text-lg max-w-3xl mb-10 leading-relaxed"
-        >
-          M.R.S Enterprises delivers high-quality industrial components and equipment sourced 
-          directly from premium manufacturers in Italy, France, Germany, USA, UAE, and China. 
-          As a trusted government contractor and certified importer, we supply electrical 
-          components, mechanical parts, and safety gears to over 100+ clients across Pakistan.
-        </motion.p>
-
-        {/* Buttons */}
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 1.5 }}
-          className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-6 w-full md:w-auto"
-        >
-          <Button onClick={handleExploreProducts} size="lg" className="w-full sm:w-auto">Explore Our Products</Button>
-          <Button variant="secondary" onClick={handleRequestQuotation} size="lg" className="w-full sm:w-auto">Request Quotation</Button>
-        </motion.div>
-
-        {/* Trust Badges */}
-        <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4 w-full max-w-4xl">
-          {BADGES.map((badge, idx) => {
-            const Icon = badge.icon;
-            return (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 1.8 + (idx * 0.1) }}
-                className="flex items-center justify-center md:justify-start space-x-2 bg-blue-500/10 border border-blue-500/20 backdrop-blur-sm rounded-lg py-3 px-4"
-              >
-                <Icon size={18} className="text-blue-400" />
-                <span className="font-sans font-bold text-xs md:text-sm text-blue-100 whitespace-nowrap">
-                  {badge.text}
-                </span>
-              </motion.div>
-            );
-          })}
+        <p className="lede">{HERO.text}</p>
+        <div className="hero-cta">
+          <button className="btn btn-solid" onClick={() => go('products')}>Explore Our Products</button>
+          <button className="btn btn-line" onClick={() => go('contact')}>Request Quotation</button>
         </div>
-
-      </Container>
-
-      {/* Scroll Indicator */}
-      <motion.div 
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 0.7 }}
-        transition={{ delay: 2.5, duration: 1 }}
-        className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-10"
-      >
-        <motion.div
-          animate={{ y: [0, 10, 0] }}
-          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-        >
-          <ArrowDown size={28} className="text-white" />
-        </motion.div>
-      </motion.div>
-      
+        <div className="badges">
+          {HERO.badges.map((b, i) => { const I = ICONS[i]; return <div className="badge" key={b}><I size={18} />{b}</div>; })}
+        </div>
+      </div>
+      <div className="scrollcue" aria-hidden="true"><i /><ArrowDown size={14} /></div>
     </section>
   );
-};
-
-export default HeroSection;
+}

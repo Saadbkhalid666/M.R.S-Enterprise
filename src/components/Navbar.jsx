@@ -1,175 +1,77 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useEffect, useState } from 'react';
 import { Menu, X, ChevronDown } from 'lucide-react';
-import Container from './common/Container';
+import { NAV_SERVICES, PRODUCTS } from '../data/content';
 
-const SERVICES = [
-  'Electrical Components', 'Mechanical Parts', 'Lifting Equipment',
-  'Measuring Tools', 'Safety Gears', 'Industrial Consumables',
-  'Lubricants & Oils', 'Wall Fittings', 'Rotameters & Sensors',
-  'Control Systems', 'Testing Equipment', 'Custom Solutions'
-];
+const SECTION_TO_NAV = { home: 'home', about: 'about', products: 'products', projects: 'projects', contact: 'contact' };
 
-const Navbar = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [servicesDropdownOpen, setServicesDropdownOpen] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? 'bg-white/95 dark:bg-slate-900/95 backdrop-blur-md shadow-sm py-3'
-          : 'bg-transparent py-6'
-      }`}
-    >
-      <Container className="flex items-center justify-between">
-        {/* Logo */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.5 }}
-          className="flex-shrink-0"
-        >
-          <a
-            href="/"
-            className={`font-serif font-bold text-2xl tracking-tight ${
-              isScrolled ? 'text-slate-900 dark:text-white' : 'text-white'
-            }`}
-          >
-            M.R.S <span className="text-primary">Enterprises</span>
-          </a>
-        </motion.div>
-
-        {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center space-x-8">
-          <NavLink href="#home" isScrolled={isScrolled}>Home</NavLink>
-          <NavLink href="#about" isScrolled={isScrolled}>About</NavLink>
-          
-          {/* Services Dropdown */}
-          <div
-            className="relative group"
-            onMouseEnter={() => setServicesDropdownOpen(true)}
-            onMouseLeave={() => setServicesDropdownOpen(false)}
-          >
-            <button
-              className={`flex items-center font-sans font-medium text-[15px] transition-colors ${
-                isScrolled ? 'text-slate-700 dark:text-slate-200 hover:text-primary' : 'text-white/90 hover:text-white'
-              }`}
-            >
-              Services <ChevronDown size={16} className="ml-1" />
-            </button>
-            
-            <AnimatePresence>
-              {servicesDropdownOpen && (
-                <motion.div
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 10 }}
-                  transition={{ duration: 0.2 }}
-                  className="absolute top-full left-0 w-64 pt-4"
-                >
-                  <div className="bg-white dark:bg-slate-900 rounded-lg shadow-xl border border-gray-100 dark:border-slate-800 p-2 grid grid-cols-1 gap-1">
-                    {SERVICES.map((service, idx) => (
-                      <a
-                        key={idx}
-                        href="#products"
-                        className="block px-4 py-2 text-sm text-slate-600 dark:text-slate-300 hover:bg-primary/10 hover:text-primary rounded-md transition-colors"
-                      >
-                        {service}
-                      </a>
-                    ))}
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-
-          <NavLink href="#projects" isScrolled={isScrolled}>Projects</NavLink>
-          <NavLink href="#contact" isScrolled={isScrolled}>Contact</NavLink>
-        </div>
-
-        {/* Mobile Menu Button */}
-        <div className="md:hidden flex items-center space-x-4">
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className={`p-2 focus:outline-none ${
-              isScrolled ? 'text-slate-900 dark:text-white' : 'text-white'
-            }`}
-          >
-            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
-        </div>
-      </Container>
-
-      {/* Mobile Menu Overlay */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, x: '100%' }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: '100%' }}
-            transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-            className="fixed inset-y-0 right-0 w-full max-w-sm bg-white dark:bg-slate-900 shadow-2xl z-40 flex flex-col pt-24 px-6 overflow-y-auto"
-          >
-            <div className="flex flex-col space-y-6 text-lg font-medium">
-              <MobileNavLink href="#home" onClick={() => setMobileMenuOpen(false)}>Home</MobileNavLink>
-              <MobileNavLink href="#about" onClick={() => setMobileMenuOpen(false)}>About</MobileNavLink>
-              
-              <div className="flex flex-col space-y-3">
-                <div className="text-slate-900 dark:text-white pb-2 border-b border-gray-200 dark:border-slate-800">
-                  Services
-                </div>
-                <div className="pl-4 flex flex-col space-y-3 text-base">
-                  {SERVICES.slice(0, 5).map((service, idx) => (
-                    <MobileNavLink key={idx} href="#products" onClick={() => setMobileMenuOpen(false)}>
-                      {service}
-                    </MobileNavLink>
-                  ))}
-                  <MobileNavLink href="#products" className="text-primary" onClick={() => setMobileMenuOpen(false)}>
-                    View All Services &rarr;
-                  </MobileNavLink>
-                </div>
-              </div>
-
-              <MobileNavLink href="#projects" onClick={() => setMobileMenuOpen(false)}>Projects</MobileNavLink>
-              <MobileNavLink href="#contact" onClick={() => setMobileMenuOpen(false)}>Contact</MobileNavLink>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </nav>
-  );
+const goto = (e, i, close) => {
+  if (i >= PRODUCTS.length) { close?.(); return; }
+  e.preventDefault();
+  close?.();
+  window.dispatchEvent(new CustomEvent('mrs:goto', { detail: i }));
 };
 
-const NavLink = ({ href, children, isScrolled }) => (
-  <a
-    href={href}
-    className={`relative group font-sans font-medium text-[15px] transition-colors ${
-      isScrolled ? 'text-slate-700 dark:text-slate-200 hover:text-primary' : 'text-white/90 hover:text-white'
-    }`}
-  >
-    {children}
-    <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
-  </a>
-);
+export default function Navbar() {
+  const [solid, setSolid] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState('home');
 
-const MobileNavLink = ({ href, children, onClick, className }) => (
-  <a
-    href={href}
-    onClick={onClick}
-    className={`text-slate-700 dark:text-slate-300 hover:text-primary transition-colors ${className || ''}`}
-  >
-    {children}
-  </a>
-);
+  useEffect(() => {
+    const on = () => setSolid(window.scrollY > 24);
+    on();
+    window.addEventListener('scroll', on, { passive: true });
+    return () => window.removeEventListener('scroll', on);
+  }, []);
 
-export default Navbar;
+  useEffect(() => {
+    const ids = Object.keys(SECTION_TO_NAV);
+    const io = new IntersectionObserver((es) => {
+      es.forEach((e) => { if (e.isIntersecting) setActive(SECTION_TO_NAV[e.target.id]); });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    ids.forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+    const t = setTimeout(() => ids.forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el); }), 800);
+    return () => { io.disconnect(); clearTimeout(t); };
+  }, []);
+
+  useEffect(() => { document.body.style.overflow = open ? 'hidden' : ''; return () => { document.body.style.overflow = ''; }; }, [open]);
+  const close = () => setOpen(false);
+  const cls = (id) => `nl${active === id ? ' on' : ''}`;
+
+  return (
+    <>
+      <nav className={`nav${solid ? ' solid' : ''}`} aria-label="Primary">
+        <div className="wrap nav-in">
+          <a href="#home" className="brand">M.R.S <b>Enterprises</b></a>
+          <div className="nav-links">
+            <a href="#home" className={cls('home')}>Home</a>
+            <a href="#about" className={cls('about')}>About</a>
+            <div className="dd">
+              <a href="#products" className={cls('products')}>Services <ChevronDown size={15} /></a>
+              <div className="dd-panel">
+                <div className="dd-box">
+                  {NAV_SERVICES.map((s, i) => <a key={s} href="#products" onClick={(e) => goto(e, i)}>{s}</a>)}
+                </div>
+              </div>
+            </div>
+            <a href="#projects" className={cls('projects')}>Projects</a>
+            <a href="#contact" className={cls('contact')}>Contact</a>
+          </div>
+          <button className="burger" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={open ? 'Close menu' : 'Open menu'}>
+            {open ? <X size={22} /> : <Menu size={22} />}
+          </button>
+        </div>
+      </nav>
+      <div className={`mm${open ? ' open' : ''}`} aria-hidden={!open}>
+        <a href="#home" onClick={close}>Home</a>
+        <a href="#about" onClick={close}>About</a>
+        <a href="#products" onClick={close}>Services</a>
+        <div className="sub">
+          {NAV_SERVICES.slice(0, 5).map((s, i) => <a key={s} href="#products" onClick={(e) => goto(e, i, close)}>{s}</a>)}
+          <a className="all" href="#products" onClick={close}>View All Services &rarr;</a>
+        </div>
+        <a href="#projects" onClick={close}>Projects</a>
+        <a href="#contact" onClick={close}>Contact</a>
+      </div>
+    </>
+  );
+}

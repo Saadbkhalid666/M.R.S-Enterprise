@@ -15,18 +15,18 @@ import faujicementimg from '../assets/images/fauji.webp';
 import govtimg from '../assets/images/govt.webp';
 import indimg from '../assets/images/industrial-chain.webp';
 import aboutimg from '../assets/images/about-image.png';
-import abb from '../assets/logos/abb.png';
-import honeywell from '../assets/logos/honeywell.png';
-import schneider from '../assets/logos/schneider.png';
-import mitutoyo from '../assets/logos/mitutoyo.png';
-import rigid from '../assets/logos/rigid.png';
-import unit from '../assets/logos/unit.png';
-import intes from '../assets/logos/intes.png';
-import tense from '../assets/logos/tense.png';
-import insize from '../assets/logos/insize.png';
-import moteck from '../assets/logos/moteck.png';
-import fluke from '../assets/logos/fluke.png';
-import innerpack from '../assets/logos/innerpack.png';
+import abb from '../assets/logos/abb.jpeg';
+import honeywell from '../assets/logos/honeywell.jpeg';
+import schneider from '../assets/logos/schneider.jpeg';
+import mitutoyo from '../assets/logos/mitutoyo.jpeg';
+import rigid from '../assets/logos/rigid.jpeg';
+import unit from '../assets/logos/unit.jpeg';
+import intes from '../assets/logos/intes.jpeg';
+import tense from '../assets/logos/tense.jpeg';
+import insize from '../assets/logos/insize.jpeg';
+import moteck from '../assets/logos/moteck.jpeg';
+import fluke from '../assets/logos/fluke.jpeg';
+import innerpack from '../assets/logos/innerpack.jpeg';
 
 export const NAV_SERVICES = [
   'Electrical Components', 'Mechanical Parts', 'Lifting Equipment',

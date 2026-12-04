@@ -8,25 +8,81 @@ import industialimg from '../assets/images/industrial.webp';
 import lubricantsimg from '../assets/images/lubricants.webp';
 import wallimg from '../assets/images/wall-fitting.webp';
 import rotameterimg from '../assets/images/sensors.webp';
-import azkoimg from '../assets/images/akzonobel.png';
+import azkoimg from '../assets/images/akzonobel.webp';
 import fojifreshimg from '../assets/images/fojifreshandfreeze.webp';
 import paecimg from '../assets/images/paec.webp';
 import faujicementimg from '../assets/images/fauji.webp';
 import govtimg from '../assets/images/govt.webp';
 import indimg from '../assets/images/industrial-chain.webp';
-import aboutimg from '../assets/images/about-image.png';
-import abb from '../assets/logos/abb.png';
-import honeywell from '../assets/logos/honeywell.png';
-import schneider from '../assets/logos/schneider.png';
-import mitutoyo from '../assets/logos/mitutoyo.png';
-import rigid from '../assets/logos/rigid.png';
-import unit from '../assets/logos/unit.png';
-import intes from '../assets/logos/intes.png';
-import tense from '../assets/logos/tense.png';
+import aboutimg from '../assets/images/about-image.webp';
+import abb from '../assets/logos/abb.webp';
+import honeywell from '../assets/logos/honeywell.webp';
+import schneider from '../assets/logos/schneider.webp';
+import mitutoyo from '../assets/logos/mitutoyo.webp';
+import rigid from '../assets/logos/rigid.webp';
+import unit from '../assets/logos/unit.webp';
+import intes from '../assets/logos/intes.webp';
+import tense from '../assets/logos/tense.webp';
 import insize from '../assets/logos/insize.png';
 import moteck from '../assets/logos/moteck.png';
 import fluke from '../assets/logos/fluke.png';
 import innerpack from '../assets/logos/innerpack.png';
+
+
+
+export const SEO = {
+  title:
+    "Industrial Equipment Supplier in Pakistan | M.R.S Enterprises",
+
+  description:
+    "M.R.S Enterprises is a Lahore-based industrial equipment supplier and importer in Pakistan. We supply electrical components, mechanical parts, lifting equipment, measuring instruments, industrial safety gear, sensors and more.",
+
+  canonical: "https://mrsenterprise.vercel.app/",
+
+  keywords: [
+    "industrial equipment supplier in Pakistan",
+    "industrial supplier in Lahore",
+    "industrial importer Pakistan",
+    "industrial products Pakistan",
+    "industrial electrical components supplier",
+    "mechanical parts supplier Pakistan",
+    "lifting equipment supplier Pakistan",
+    "industrial safety equipment Pakistan",
+    "PPE supplier Lahore",
+    "precision measuring instruments Pakistan",
+    "ABB supplier Pakistan",
+    "Schneider Electric supplier Pakistan",
+    "Honeywell products Pakistan",
+    "Mitutoyo measuring instruments Pakistan",
+    "rotameters and flow sensors Pakistan",
+    "industrial lubricants supplier",
+    "general order supplier Pakistan",
+    "government contractor Lahore",
+    "M.R.S Enterprises Lahore"
+  ],
+
+  openGraph: {
+    type: "website",
+    locale: "en_PK",
+    siteName: "M.R.S Enterprises",
+    title:
+      "Industrial Equipment & Supplies in Pakistan | M.R.S Enterprises",
+    description:
+      "Your industrial sourcing partner in Pakistan. Explore electrical, mechanical, safety, lifting and precision measuring equipment.",
+    url: "https://mrsenterprise.vercel.app/"
+  },
+
+  robots: "index, follow, max-image-preview:large"
+};
+
+
+
+
+
+
+
+
+
 
 export const NAV_SERVICES = [
   'Electrical Components', 'Mechanical Parts', 'Lifting Equipment',
@@ -35,92 +91,201 @@ export const NAV_SERVICES = [
   'Control Systems', 'Testing Equipment', 'Custom Solutions',
 ];
 
+
 export const HERO = {
-  headline: 'Premium Industrial Solutions from Global Leaders',
-  text: 'M.R.S Enterprises delivers high-quality industrial components and equipment sourced directly from premium manufacturers in Italy, France, Germany, USA, UAE, and China. As a trusted government contractor and certified importer, we supply electrical components, mechanical parts, and safety gears to over 100+ clients across Pakistan.',
-  badges: ['NTN Registered', 'STN Certified', 'Chamber Member', "Gov't Contractor"],
+  headline:
+    "Your Trusted Industrial Equipment Supplier in Pakistan",
+
+  text:
+    "M.R.S Enterprises is a Lahore-based industrial equipment supplier, importer and general order contractor serving businesses, manufacturers and government organizations across Pakistan. We specialize in sourcing and supplying industrial electrical components, mechanical parts, lifting equipment, precision measuring instruments, safety equipment, flow meters, sensors and industrial consumables. Established in 2015, we connect Pakistani industries with internationally recognized manufacturers and suppliers from Germany, Italy, France, the USA, UAE and China. Contact us for industrial product sourcing, technical specifications and competitive quotations.",
+
+  badges: [
+    "NTN Registered",
+    "STN Certified",
+    "Chamber Member",
+    "Government Contractor"
+  ]
 };
+
+
 
 export const ABOUT = {
-  title: 'About M.R.S Enterprises',
+  title:
+    "About M.R.S Enterprises – Industrial Equipment Supplier in Lahore",
+
   image: aboutimg,
-  imageAlt: 'M.R.S Enterprises office in Lahore, Pakistan',
-  p1: "Founded in 2015 by Mr. Abdul Raheem, M.R.S Enterprises is a trusted industrial importer, government contractor, and general order supplier based in Lahore, Pakistan. With a strong focus on quality and client satisfaction, we proudly serve industries across the country. Under the leadership of CEO Abdul Raheem, we've grown from a regional business into a nationwide industrial solutions provider.",
-  p2: 'What sets us apart is our direct relationship with world-leading manufacturers. We source exclusively from trusted global brands including ABB, Honeywell, Schneider Electric, Mitutoyo, and Fluke. This direct sourcing eliminates middlemen, ensuring competitive pricing without compromising quality. Every product is thoroughly inspected to guarantee compliance with international standards.',
-  journeyTitle: 'Our Journey',
+
+  imageAlt:
+    "M.R.S Enterprises industrial equipment supplier in Lahore Pakistan",
+
+  p1:
+    "Established in 2015 by Mr. Abdul Raheem, M.R.S Enterprises is a Lahore-based industrial importer, general order supplier and government contractor in Pakistan. We provide industrial equipment, machinery components, electrical supplies, mechanical parts and technical products to organizations across multiple industries. Our goal is to simplify industrial procurement by helping businesses source the products and components they need.",
+
+  p2:
+    "Our industrial product portfolio covers electrical and automation components, mechanical equipment, lifting and rigging solutions, precision measuring instruments, industrial safety equipment, lubricants, flow meters and sensors. We work with internationally recognized brands including ABB, Honeywell, Schneider Electric, Mitutoyo and Fluke, alongside other manufacturers. Our international sourcing network helps customers access products from Europe, the United States, the Middle East and China.",
+
+  journeyTitle: "Our Journey",
+
   journey: [
-    { year: '2015', text: 'Founded by Mr. Abdul Raheem' },
-    { year: '2018', text: 'Certified Government Contractor' },
-    { year: '2020', text: '50+ Active Clients Nationwide' },
-    { year: '2024', text: '100+ Trusted Industrial Partners' },
+    { year: "2015", text: "Founded by Mr. Abdul Raheem" },
+    { year: "2018", text: "Government Contractor Certification" },
+    { year: "2020", text: "Expanded Industrial Client Network" },
+    { year: "2024", text: "Serving 100+ Clients and Industrial Partners" }
   ],
-  missionTitle: 'Our Mission',
-  mission: "To serve as Pakistan's most reliable industrial solutions provider by delivering premium imported components, ensuring on-time delivery, maintaining strict quality standards, and building long-term partnerships.",
-  credentialsTitle: 'Official Credentials',
+
+  missionTitle: "Our Mission",
+
+  mission:
+    "To become a dependable industrial sourcing and supply partner in Pakistan by providing quality products, responsible sourcing, competitive quotations and reliable customer support.",
+
+  credentialsTitle: "Official Credentials",
+
   credentials: [
-    { label: 'NTN Registered', desc: "Officially registered with Pakistan's tax authority" },
-    { label: 'STN Certified', desc: 'Compliant with all sales tax regulations' },
-    { label: 'Chamber Member', desc: 'Active member of Lahore Chamber of Commerce' },
-    { label: "Gov't Contractor", desc: 'Approved contractor for government projects' },
+    {
+      label: "NTN Registered",
+      desc: "Registered with Pakistan's tax authority."
+    },
+    {
+      label: "STN Certified",
+      desc: "Sales tax registration and compliance."
+    },
+    {
+      label: "Chamber Member",
+      desc: "Member of Lahore Chamber of Commerce."
+    },
+    {
+      label: "Government Contractor",
+      desc: "Registered contractor for government procurement."
+    }
   ],
+
   stats: [
-    { label: 'Years Experience', value: 9, suffix: '+' },
-    { label: 'Trusted Partners', value: 14, suffix: '+' },
-    { label: 'Product Categories', value: 60, suffix: '+' },
-    { label: 'Global Suppliers', value: 40, suffix: '+' },
-  ],
+    { label: "Years Experience", value: 11, suffix: "+" },
+    { label: "Trusted Partners", value: 14, suffix: "+" },
+    { label: "Product Categories", value: 60, suffix: "+" },
+    { label: "Global Suppliers", value: 40, suffix: "+" }
+  ]
 };
 
+
+ 
+
 export const PRODUCTS_INTRO = {
-  title: 'Our Industrial Product Categories',
-  text: 'M.R.S Enterprises specializes in importing and supplying a comprehensive range of industrial components and equipment. Whether you need electrical components for power systems, precision mechanical parts, or safety equipment, we have you covered. Browse our 12+ categories sourced from premium global manufacturers.',
+  title: "Industrial Equipment, Components & Supplies in Pakistan",
+
+  text:
+    "M.R.S Enterprises supplies a diverse range of industrial equipment and components to businesses throughout Pakistan. From industrial electrical supplies and mechanical parts to lifting equipment, precision measuring tools, personal protective equipment and flow measurement instruments, we support industrial procurement requirements across multiple sectors. Explore our product categories or contact our team for customized sourcing and quotations."
 };
 
 export const PRODUCTS = [
-  { title: 'Electrical Components', image: elimg, desc: 'High-quality electrical components including breakers, switches, contactors, relays, and distribution equipment from ABB, Schneider Electric, and Honeywell.' },
-  { title: 'Mechanical Parts', image: mechimg, desc: 'Precision mechanical components including bearings, gears, shafts, couplings, seals, and fasteners for demanding industrial applications.' },
-  { title: 'Lifting Equipment', image: liftimg, desc: 'Professional-grade lifting solutions including hoists, chain blocks, wire ropes, slings, and rigging equipment with safety certifications.' },
-  { title: 'Measuring Tools & Instruments', image: toolimg, desc: 'Precision measuring instruments from Mitutoyo including digital calipers, micrometers, depth gauges, and measuring scales.' },
-  { title: 'Safety Gears & PPE', image: safetyimg, desc: 'Complete range of safety equipment including safety helmets, gloves, harnesses, eye protection, respirators, and industrial clothing.' },
-  { title: 'Industrial Consumables', image: industialimg, desc: 'Regular-use industrial supplies including cleaning agents, maintenance products, spare parts, and operational consumables.' },
-  { title: 'Lubricants & Industrial Oils', image: lubricantsimg, desc: 'Premium lubricants and industrial oils for machinery maintenance and protection, ensuring proper viscosity grades.' },
-  { title: 'Wall Fittings & Hardware', image: wallimg, desc: 'Durable wall-mounted fittings, brackets, anchors, and hardware solutions for heavy-duty industrial installations.' },
-  { title: 'Rotameters & Flow Sensors', image: rotameterimg, desc: 'Precision flow measurement instruments including rotameters and electronic sensors for industrial processes.' },
+  {
+    title: "Industrial Electrical Components",
+    image: elimg,
+    desc:
+      "Source industrial electrical components for power distribution, automation and maintenance applications. Our product range includes circuit breakers, electrical switches, contactors, relays and distribution equipment. Ask about ABB, Schneider Electric, Honeywell and other manufacturer requirements."
+  },
+  {
+    title: "Industrial Mechanical Parts",
+    image: mechimg,
+    desc:
+      "We source mechanical components for industrial machinery, manufacturing plants and maintenance operations. Products include bearings, gears, shafts, couplings, seals, fasteners and precision mechanical parts."
+  },
+  {
+    title: "Lifting & Rigging Equipment",
+    image: liftimg,
+    desc:
+      "Industrial lifting and material-handling equipment for manufacturing, construction and heavy-duty operations. Explore hoists, chain blocks, wire ropes, lifting slings and rigging accessories."
+  },
+  {
+    title: "Precision Measuring Tools & Instruments",
+    image: toolimg,
+    desc:
+      "Precision measuring instruments for industrial inspection, engineering and quality control. Products include digital calipers, micrometers, depth gauges and measuring scales from recognized manufacturers such as Mitutoyo and Insize."
+  },
+  {
+    title: "Industrial Safety Equipment & PPE",
+    image: safetyimg,
+    desc:
+      "Industrial personal protective equipment and workplace safety products, including safety helmets, protective gloves, safety harnesses, eye protection, respirators and industrial workwear."
+  },
+  {
+    title: "Industrial Consumables",
+    image: industialimg,
+    desc:
+      "Industrial consumables and maintenance supplies for manufacturing plants, workshops and commercial operations. Our sourcing categories include cleaning agents, maintenance products, spare parts and operational supplies."
+  },
+  {
+    title: "Industrial Lubricants & Oils",
+    image: lubricantsimg,
+    desc:
+      "Industrial lubricants and machinery oils for equipment maintenance and industrial applications. Contact us with your required brand, viscosity grade, product specification and application."
+  },
+  {
+    title: "Wall Fittings & Industrial Hardware",
+    image: wallimg,
+    desc:
+      "Industrial wall fittings, mounting brackets, anchors, fasteners and hardware products for commercial installations, equipment mounting and industrial applications."
+  },
+  {
+    title: "Rotameters & Industrial Flow Sensors",
+    image: rotameterimg,
+    desc:
+      "Industrial flow measurement equipment, including rotameters, flow meters and electronic flow sensors. Contact us with your required flow range, medium, connection size and technical specifications."
+  }
 ];
-export const PRODUCT_CTA = 'Learn More';
+
+export const PRODUCT_CTA = "Explore More"
+
+
 
 export const SUPPLIERS = {
-  title: 'Trusted Global Manufacturers',
-  text: 'At M.R.S Enterprises, we work exclusively with internationally recognized manufacturers. Our sourcing relationships span across the globe, ensuring access to premium products at competitive prices. Every brand is carefully selected for quality, reliability, and compliance.',
+  title: "Global Industrial Brands & Manufacturers",
+
+  text:
+    "M.R.S Enterprises connects Pakistani businesses with internationally recognized industrial manufacturers and product suppliers. Our sourcing portfolio includes electrical automation, power distribution, precision measuring instruments, testing equipment, industrial tools and safety products. We help customers identify products according to their required manufacturer, model number and technical specifications.",
+
   brands: [
-    { name: 'ABB', desc: 'Electrical & Automation', logo: abb },
-    { name: 'Honeywell', desc: 'Controls & Sensors', logo: honeywell },
-    { name: 'Schneider', desc: 'Power Distribution', logo: schneider },
-    { name: 'Mitutoyo', desc: 'Precision Instruments', logo: mitutoyo },
-    { name: 'Rigid', desc: 'Professional Tools', logo: rigid },
-    { name: 'Unit-T', desc: 'Industrial Components', logo: unit },
-    { name: 'Intelis', desc: 'Electrical Solutions', logo: intes },
-    { name: 'Tense', desc: 'Industrial Products', logo: tense },
-    { name: 'Insize', desc: 'Measuring Tools', logo: insize },
-    { name: 'Moteck', desc: 'Industrial Equipment', logo: moteck },
-    { name: 'Fluke', desc: 'Testing & Diagnostic', logo: fluke },
-    { name: 'Innerpack', desc: 'Protective Solutions', logo: innerpack },
+    { name: "ABB", desc: "Electrical & Industrial Automation", logo: abb },
+    { name: "Honeywell", desc: "Industrial Controls & Sensors", logo: honeywell },
+    { name: "Schneider Electric", desc: "Power Distribution & Automation", logo: schneider },
+    { name: "Mitutoyo", desc: "Precision Measuring Instruments", logo: mitutoyo },
+    { name: "Rigid", desc: "Professional Industrial Tools", logo: rigid },
+    { name: "Unit-T", desc: "Electrical & Measuring Equipment", logo: unit },
+    { name: "Intelis", desc: "Electrical Solutions", logo: intes },
+    { name: "Tense", desc: "Industrial Products", logo: tense },
+    { name: "Insize", desc: "Precision Measuring Tools", logo: insize },
+    { name: "Moteck", desc: "Industrial Equipment", logo: moteck },
+    { name: "Fluke", desc: "Electrical Testing & Diagnostics", logo: fluke },
+    { name: "Innerpack", desc: "Protective Solutions", logo: innerpack }
   ],
-  networkTitle: 'Global Sourcing Network',
+
+  networkTitle: "International Industrial Product Sourcing",
+
   countries: [
-    { name: 'Italy', desc: 'Premium manufacturers' },
-    { name: 'France', desc: 'Industrial specialists' },
-    { name: 'Germany', desc: 'Engineering excellence' },
-    { name: 'USA', desc: 'Advanced technology' },
-    { name: 'UAE', desc: 'Middle East hub' },
-    { name: 'China', desc: 'Competitive manufacturing' },
+    { name: "Germany", desc: "Industrial engineering and technology" },
+    { name: "Italy", desc: "Industrial machinery and components" },
+    { name: "France", desc: "Industrial equipment and products" },
+    { name: "United States", desc: "Advanced industrial technologies" },
+    { name: "UAE", desc: "International sourcing and distribution" },
+    { name: "China", desc: "Industrial manufacturing and supplies" }
   ],
+
   benefits: [
-    { title: 'Direct Sourcing', desc: 'Direct relationships eliminate middlemen, ensuring competitive pricing without quality compromises.' },
-    { title: 'Quality Assured', desc: 'Every product undergoes rigorous inspection. All items come with certifications and guarantees.' },
-    { title: 'Reliable Delivery', desc: 'Established logistics partnerships ensure on-time delivery across Pakistan with proper tracking.' },
-  ],
+    {
+      title: "International Sourcing",
+      desc: "Access industrial products through an international sourcing network."
+    },
+    {
+      title: "Product Quality",
+      desc: "We focus on sourcing products according to customer specifications and quality requirements."
+    },
+    {
+      title: "Nationwide Supply",
+      desc: "We coordinate industrial product supply and delivery requirements for customers across Pakistan."
+    }
+  ]
 };
+
 
 export const PROJECTS_INTRO = {
   title: 'Featured Projects & Success Stories',
@@ -177,27 +342,78 @@ export const WHY = {
   ],
 };
 
+
 export const CONTACT = {
-  title: 'Get in Touch',
-  address: { label: 'Address', text: 'M.R.S Enterprises, Lahore, Punjab, Pakistan', href: 'https://maps.google.com' },
-  email: { label: 'Email', text: 'mrsenterprises29@gmail.com', href: 'mailto:mrsenterprises29@gmail.com' },
-  phone: { label: 'Phone', text: '+92 3214243092', href: 'tel:+923214243092' },
-  whatsapp: { label: 'WhatsApp', text: 'Send message on WhatsApp', href: 'https://wa.me/923214243092' },
-  hours: { label: 'Business Hours', lines: ['Monday - Friday: 9:00 AM - 6:00 PM (PST)', 'Saturday: 10:00 AM - 2:00 PM'] },
-  timezone: { label: 'Timezone', text: 'Pakistan Standard Time (PST) - UTC+5' },
+  title: "Contact M.R.S Enterprises – Industrial Supplier in Lahore",
+
+  address: {
+    label: "Address",
+    text: "M.R.S Enterprises, Lahore, Punjab, Pakistan",
+    href: "https://maps.google.com/?q=M.R.S+Enterprises+Lahore+Pakistan"
+  },
+
+  email: {
+    label: "Email",
+    text: "mrsenterprises29@gmail.com",
+    href: "mailto:mrsenterprises29@gmail.com"
+  },
+
+  phone: {
+    label: "Phone",
+    text: "+92 3214243092",
+    href: "tel:+923214243092"
+  },
+
+  whatsapp: {
+    label: "WhatsApp",
+    text: "Request an Industrial Product Quotation",
+    href: "https://wa.me/923214243092"
+  },
+
+  hours: {
+    label: "Business Hours",
+    lines: [
+      "Monday - Friday: 9:00 AM - 6:00 PM (Pakistan Standard Time)",
+      "Saturday: 10:00 AM - 2:00 PM"
+    ]
+  },
+
+  timezone: {
+    label: "Timezone",
+    text: "Pakistan Standard Time (UTC+5)"
+  }
 };
 
 export const FOOTER = {
-  blurb: "Pakistan's trusted industrial importer and government contractor. Delivering premium components from global manufacturers to your facility.",
-  productsTitle: 'Top Products',
-  products: ['Electrical Components', 'Mechanical Parts', 'Lifting Equipment', 'Measuring Tools', 'Safety Gears', 'Control Systems'],
-  companyTitle: 'Company',
-  links: [
-    { name: 'About Us', href: '#about' },
-    { name: 'Our Suppliers', href: '#suppliers' },
-    { name: 'Featured Projects', href: '#projects' },
-    { name: 'Request Quotation', href: '#contact' },
+  blurb:
+    "M.R.S Enterprises is an industrial equipment supplier, importer and general order contractor based in Lahore, Pakistan. We supply industrial electrical components, mechanical parts, lifting equipment, measuring instruments, PPE, sensors and industrial consumables to businesses across Pakistan.",
+
+  productsTitle: "Industrial Products",
+
+  products: [
+    "Industrial Electrical Components",
+    "Mechanical Parts & Bearings",
+    "Lifting & Rigging Equipment",
+    "Precision Measuring Instruments",
+    "Industrial Safety Equipment",
+    "Rotameters & Flow Sensors"
   ],
-  location: 'Lahore, Punjab, Pakistan',
-  credit: { prefix: 'Designed & Developed by', name: 'Saad Bin Khalid | Full Stack Engineer', href: 'https://saadbinkhalid.vercel.app' },
+
+  companyTitle: "Company",
+
+  links: [
+    { name: "About Us", href: "#about" },
+    { name: "Industrial Products", href: "#products" },
+    { name: "Global Suppliers", href: "#suppliers" },
+    { name: "Projects", href: "#projects" },
+    { name: "Request a Quotation", href: "#contact" }
+  ],
+
+  location: "Lahore, Punjab, Pakistan",
+
+  credit: {
+    prefix: "Designed & Developed by",
+    name: "Saad Bin Khalid | Full Stack Engineer",
+    href: "https://saadbinkhalid.vercel.app"
+  }
 };

@@ -284,3 +284,16 @@ body { margin: 0; font-family: var(--font-body); background: var(--ink); color: 
 .totop.show { opacity: 1; transform: none; pointer-events: auto; }
 
 .logo-fit img { object-fit: contain !important; padding: 8%; background: #fff; }
+
+/* ---------- Mobile showcase: sticky 3D stage, text cards scroll beneath ---------- */
+.m-stage { position: sticky; top: 58px; z-index: 5; height: 40svh; min-height: 260px; max-height: 380px; background: radial-gradient(90% 90% at 50% 45%, #262b32 0%, var(--ink) 78%); border-block: 1px solid rgba(255,255,255,.07); }
+.m-stage .stage-canvas { position: absolute !important; inset: 0; }
+.m-stage .rail { right: 10px; gap: 2px; }
+.m-stage .rail button { height: 16px; width: 22px; }
+.m-stage .rail button i { width: 12px; } .m-stage .rail button.on i { width: 20px; }
+.m-stage .t-count { left: 16px; bottom: 12px; }
+.m-cards { padding-bottom: 20vh; }
+.m-card { min-height: 62svh; padding-top: 40px; opacity: .3; transition: opacity .4s; }
+.m-card.on { opacity: 1; }
+.m-card h3 { font-size: clamp(1.9rem, 8.5vw, 2.8rem); margin: 18px 0 16px; }
+.m-card p { color: #cfd2d4; font-size: 1.1rem; line-height: 1.55; margin: 0 0 24px; }

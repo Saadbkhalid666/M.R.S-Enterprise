@@ -15,11 +15,15 @@ const pad = (n) => String(n).padStart(2, '0');
 export default function ProductsSection() {
   const desktop = useDesktop();
   const reduced = useReducedMotion();
-  const theatre = desktop && !reduced && hasWebGL();
+  const gl = hasWebGL();
+  const theatre = desktop && !reduced && gl;
+  const mobile = !desktop && !reduced && gl;
 
   const wrap = useRef();
   const progress = useRef(0);
   const texts = useRef([]);
+  const cards = useRef([]);
+  const mstage = useRef();
   const prev = useRef(0);
   const [idx, setIdx] = useState(0);
   const [live, setLive] = useState(false);
@@ -28,10 +32,14 @@ export default function ProductsSection() {
     if (theatre && wrap.current) {
       const top = wrap.current.getBoundingClientRect().top + window.scrollY + (i / (N - 1)) * (wrap.current.offsetHeight - window.innerHeight);
       window.scrollTo({ top, behavior: 'smooth' });
+    } else if (mobile && cards.current[i]) {
+      const stageBottom = (mstage.current?.getBoundingClientRect().bottom ?? 300);
+      const top = cards.current[i].getBoundingClientRect().top + window.scrollY - stageBottom - window.innerHeight * 0.1;
+      window.scrollTo({ top, behavior: 'smooth' });
     } else {
       document.getElementById(`svc-${i}`)?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
     }
-  }, [theatre, reduced]);
+  }, [theatre, mobile, reduced]);
 
   useEffect(() => {
     const on = (e) => goto(e.detail);
@@ -52,6 +60,26 @@ export default function ProductsSection() {
     const vis = ScrollTrigger.create({ trigger: wrap.current, start: 'top bottom', end: 'bottom top', onToggle: (s) => setLive(s.isActive) });
     return () => { main.kill(); vis.kill(); };
   }, [theatre]);
+
+  useEffect(() => {
+    if (!mobile) return;
+    // Continuous position (0..N-1) from where each text card sits relative to a reading line under the stage.
+    const compute = () => {
+      const line = (mstage.current?.getBoundingClientRect().bottom ?? 300) + window.innerHeight * 0.1;
+      const tops = cards.current.map((c) => c.getBoundingClientRect().top);
+      let i = -1;
+      tops.forEach((t, k) => { if (t <= line) i = k; });
+      let seg = 0;
+      if (i >= N - 1) seg = N - 1;
+      else if (i >= 0) seg = i + (line - tops[i]) / (tops[i + 1] - tops[i]);
+      progress.current = seg / (N - 1);
+      const a = Math.round(plateau(seg, N));
+      setIdx((p) => (p === a ? p : a));
+    };
+    const main = ScrollTrigger.create({ trigger: wrap.current, start: 'top bottom', end: 'bottom top', onUpdate: compute, onRefresh: compute, onToggle: (st) => setLive(st.isActive) });
+    compute();
+    return () => main.kill();
+  }, [mobile]);
 
   useEffect(() => {
     if (!theatre) return;
@@ -77,13 +105,13 @@ export default function ProductsSection() {
       <div className="wrap p-intro" style={{ paddingTop: 'clamp(80px, 11vw, 150px)' }}>
         <div>
           <Split text={PRODUCTS_INTRO.title} className="display h2" />
-          {theatre && <div className="hint"><i />Scroll to browse the categories</div>}
+          {(theatre || mobile) && <div className="hint"><i />Scroll to browse the categories</div>}
         </div>
         <p className="lede">{PRODUCTS_INTRO.text}</p>
       </div>
 
       {theatre ? (
-        <div ref={wrap} className="theatre" style={{ height: `${N * 100}vh` }}>
+        <div ref={wrap} className="theatre" style={{ height: `${N * 100}svh` }}>
           <div className="t-sticky">
             <div className="t-left">
               {PRODUCTS.map((p, i) => (
@@ -104,6 +132,28 @@ export default function ProductsSection() {
               </div>
               <div className="t-count"><b>{pad(idx + 1)}</b> / {pad(N)}</div>
             </div>
+          </div>
+        </div>
+      ) : mobile ? (
+        <div ref={wrap} className="m-wrap">
+          <div className="m-stage" ref={mstage}>
+            <Suspense fallback={null}><ServicesStage target={progress} active={live} compact /></Suspense>
+            <div className="rail" role="tablist" aria-label="Product categories">
+              {PRODUCTS.map((p, i) => (
+                <button key={p.title} role="tab" aria-selected={i === idx} aria-label={p.title} className={i === idx ? 'on' : ''} onClick={() => goto(i)}><i /></button>
+              ))}
+            </div>
+            <div className="t-count"><b>{pad(idx + 1)}</b> / {pad(N)}</div>
+          </div>
+          <div className="wrap m-cards">
+            {PRODUCTS.map((p, i) => (
+              <article key={p.title} id={`svc-${i}`} className={`m-card${i === idx ? ' on' : ''}`} ref={(el) => (cards.current[i] = el)}>
+                <div className="svc-id"><b>{pad(i + 1)}</b><i /><span>of {pad(N)}</span></div>
+                <h3 className="display">{p.title}</h3>
+                <p>{p.desc}</p>
+                <div><a href="#contact" className="btn btn-line">{PRODUCT_CTA}<ArrowRight size={18} /></a></div>
+              </article>
+            ))}
           </div>
         </div>
       ) : (

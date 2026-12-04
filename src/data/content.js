@@ -1,32 +1,32 @@
 // All business content, copied from the original components. Source of truth for every section.
-import elimg from '../assets/images/electrical.jpeg';
-import mechimg from '../assets/images/mechanical.jpeg';
-import liftimg from '../assets/images/lifting.jpeg';
-import toolimg from '../assets/images/measuring.jpeg';
+import elimg from '../assets/images/electrical.webp';
+import mechimg from '../assets/images/mechanical.webp';
+import liftimg from '../assets/images/lifting.webp';
+import toolimg from '../assets/images/measuring.webp';
 import safetyimg from '../assets/images/safety.webp';
 import industialimg from '../assets/images/industrial.webp';
 import lubricantsimg from '../assets/images/lubricants.webp';
 import wallimg from '../assets/images/wall-fitting.webp';
 import rotameterimg from '../assets/images/sensors.webp';
-import azkoimg from '../assets/images/akzonobel.webp';
+import azkoimg from '../assets/images/akzonobel.png';
 import fojifreshimg from '../assets/images/fojifreshandfreeze.webp';
 import paecimg from '../assets/images/paec.webp';
 import faujicementimg from '../assets/images/fauji.webp';
 import govtimg from '../assets/images/govt.webp';
 import indimg from '../assets/images/industrial-chain.webp';
 import aboutimg from '../assets/images/about-image.png';
-import abb from '../assets/logos/abb.jpeg';
-import honeywell from '../assets/logos/honeywell.jpeg';
-import schneider from '../assets/logos/schneider.jpeg';
-import mitutoyo from '../assets/logos/mitutoyo.jpeg';
-import rigid from '../assets/logos/rigid.jpeg';
-import unit from '../assets/logos/unit.jpeg';
-import intes from '../assets/logos/intes.jpeg';
-import tense from '../assets/logos/tense.jpeg';
-import insize from '../assets/logos/insize.jpeg';
-import moteck from '../assets/logos/moteck.jpeg';
-import fluke from '../assets/logos/fluke.jpeg';
-import innerpack from '../assets/logos/innerpack.jpeg';
+import abb from '../assets/logos/abb.png';
+import honeywell from '../assets/logos/honeywell.png';
+import schneider from '../assets/logos/schneider.png';
+import mitutoyo from '../assets/logos/mitutoyo.png';
+import rigid from '../assets/logos/rigid.png';
+import unit from '../assets/logos/unit.png';
+import intes from '../assets/logos/intes.png';
+import tense from '../assets/logos/tense.png';
+import insize from '../assets/logos/insize.png';
+import moteck from '../assets/logos/moteck.png';
+import fluke from '../assets/logos/fluke.png';
+import innerpack from '../assets/logos/innerpack.png';
 
 export const NAV_SERVICES = [
   'Electrical Components', 'Mechanical Parts', 'Lifting Equipment',
@@ -52,7 +52,7 @@ export const ABOUT = {
     { year: '2015', text: 'Founded by Mr. Abdul Raheem' },
     { year: '2018', text: 'Certified Government Contractor' },
     { year: '2020', text: '50+ Active Clients Nationwide' },
-    { year: '2024', text: '14+ Trusted Industrial Partners' },
+    { year: '2024', text: '100+ Trusted Industrial Partners' },
   ],
   missionTitle: 'Our Mission',
   mission: "To serve as Pakistan's most reliable industrial solutions provider by delivering premium imported components, ensuring on-time delivery, maintaining strict quality standards, and building long-term partnerships.",

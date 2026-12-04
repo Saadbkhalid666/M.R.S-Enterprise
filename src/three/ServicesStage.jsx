@@ -34,18 +34,18 @@ function Track({ target }) {
   ));
 }
 
-export default function ServicesStage({ target, active }) {
+export default function ServicesStage({ target, active, compact = false }) {
   return (
     <Canvas
       className="stage-canvas"
-      camera={{ position: [0, 0.35, 9.8], fov: 30 }}
-      dpr={[1, 1.6]}
-      gl={{ alpha: true, antialias: true, powerPreference: 'high-performance' }}
+      camera={{ position: [0, 0.35, compact ? 8.6 : 9.8], fov: 30 }}
+      dpr={compact ? [1, 1.35] : [1, 1.6]}
+      gl={{ alpha: true, antialias: !compact, powerPreference: 'high-performance' }}
       frameloop={active ? 'always' : 'never'}
     >
       <Studio />
       <Track target={target} />
-      <ContactShadows position={[0, -2.05, 0]} opacity={0.5} scale={12} blur={2.6} far={3.4} resolution={384} />
+      <ContactShadows position={[0, -2.05, 0]} opacity={0.5} scale={12} blur={2.6} far={3.4} resolution={compact ? 256 : 384} />
     </Canvas>
   );
 }

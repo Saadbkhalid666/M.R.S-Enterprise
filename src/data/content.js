@@ -23,10 +23,10 @@ import rigid from '../assets/logos/rigid.webp';
 import unit from '../assets/logos/unit.webp';
 import intes from '../assets/logos/intes.webp';
 import tense from '../assets/logos/tense.webp';
-import insize from '../assets/logos/insize.png';
-import moteck from '../assets/logos/moteck.png';
-import fluke from '../assets/logos/fluke.png';
-import innerpack from '../assets/logos/innerpack.png';
+import insize from '../assets/logos/insize.webp';
+import moteck from '../assets/logos/moteck.webp';
+import fluke from '../assets/logos/fluke.webp';
+import innerpack from '../assets/logos/innerpack.webp';
 
 
 
